@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <title>Counter</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #f4f0f6;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 70px;
+            width: 100%;
+            background-color: #d8c7ff;
+            display: flex;
+            align-items: center;
+            padding-left: 30px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 400;
+            color: #1f1f1f;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .counter-container {
+            text-align: center;
+        }
+
+        .label {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .value {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .row {
+            display: flex;
+            gap: 30px;
+        }
+
+        .row.bottom {
+            margin-top: 28px;
+            gap: 90px;
+        }
+
+        button {
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 12px;
+            background-color: #e7dcff;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .shadow {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .shadow:active {
+            transform: scale(0.95);
+        }
+
+        .big {
+            font-size: 20px;
+            font-weight: 600;
+            color: #5c4a91;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Counter</h1>
+</header>
+
+<main>
+    <div class="counter-container">
+        <div class="label">Counter value:</div>
+        <div id="counter" class="value">0</div>
+
+        <div class="buttons">
+            <div class="row">
+                <button class="shadow" onclick="changeCounter(-1)">−</button>
+                <button class="shadow" onclick="changeCounter(1)">+</button>
+            </div>
+
+            <div class="row bottom">
+                <button class="big" onclick="changeCounter(-10)">-10</button>
+                <button class="big" onclick="changeCounter(10)">+10</button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    let counter = 0;
+
+    function changeCounter(amount) {
+        counter += amount;
+        document.getElementById("counter").textContent = counter;
+    }
+</script>
+
+</body>
+</html>
